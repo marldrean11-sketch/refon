@@ -547,10 +547,12 @@ npm run dev
 Copy `backend/.env.example` to `backend/.env` and set `DATABASE_URL` and `JWT_SECRET` first. Then:
 
 ```bash
-npm run prisma:generate
-npx prisma migrate deploy --schema backend/prisma/schema.prisma
+npm run prisma:generate -w @refon/backend
+npm run prisma:deploy -w @refon/backend
 npm run prisma:seed
 ```
+
+Run Prisma through the backend workspace as shown. From the repository root, `npx prisma ...` does not load `backend/.env` and fails with `Environment variable not found: DATABASE_URL`.
 
 ### Docker Compose
 
