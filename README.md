@@ -799,11 +799,20 @@ Validate the frontend build, lint both workspaces, and run the test suites:
 ```bash
 npm run build          # frontend build
 npm run lint           # oxlint in both workspaces
-npm run test:api       # test:auth, test:marketplace, test:catalog, test:cart, sequentially
+npm run test:api       # test:auth, test:marketplace, test:catalog, test:cart, test:checkout, sequentially
 npm run test:catalog   # catalog filters, sorting, pagination, slugs, search
 npm run test:cart      # carts, guest carts, merge, reservations, price snapshots
 npm run test:checkout  # checkout pricing, delivery catalogue, quote validation
 npm run test:storage   # local storage driver
+npm run test:health-check # health-check counter and kiosk logic
+npm run test:booth    # booth feedback and price-drop notifications
+```
+
+The Playwright suite is intentionally outside the npm workspaces. Install it and Chromium once before the first UI run:
+
+```bash
+npm ci --prefix e2e-ui
+npx --prefix e2e-ui playwright install --with-deps chromium
 npm run test:ui        # Playwright; needs ports 4000 and 5173 free
 ```
 
