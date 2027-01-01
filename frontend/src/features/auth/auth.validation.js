@@ -15,12 +15,16 @@ export function validateLoginForm({ email, password }) {
 
   if (!email.trim()) {
     errors.email = 'Email is required.'
+  } else if (email.trim().length > 320) {
+    errors.email = 'Email must be 320 characters or fewer.'
   } else if (!emailPattern.test(email.trim())) {
     errors.email = 'Enter a valid email address.'
   }
 
   if (!password) {
     errors.password = 'Password is required.'
+  } else if (password.length > 72) {
+    errors.password = 'Password must be 72 characters or fewer.'
   }
 
   return errors
